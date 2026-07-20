@@ -134,16 +134,6 @@ Zum schnellen Testen kann der Node jedes Universe akzeptieren:
 ./raspi-dmx-node --no-dmx --any-universe --debug-artdmx --log-all-dmx
 ```
 
-QLC+ als Fehlerquelle ausschliessen, aus Windows PowerShell:
-
-```powershell
-.\scripts\windows\send-artdmx-test.ps1 -Target 10.0.0.2 -Universe 0 -Channel 1 -Value 255
-.\scripts\windows\send-artdmx-test.ps1 -Target 10.0.0.2 -Universe 1 -Channel 1 -Value 127
-```
-
-Am Raspi muss dann sichtbar sein, ob Universe 0 oder 1 angenommen oder
-ignoriert wird.
-
 Mit explizitem UART:
 
 ```sh

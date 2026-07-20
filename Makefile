@@ -14,8 +14,6 @@ HEADERS := $(sort $(wildcard inc/raspi_dmx/*.hpp))
 OBJ := $(patsubst src/%.cpp,build/local/%.o,$(SRC))
 
 RASPI_HOST ?= raspi-dmx
-RASPI_IP ?= $(shell sh scripts/wsl/resolve-raspi-ip.sh $(RASPI_HOST) 2>/dev/null)
-RASPI_NET ?= 192.168.137.0/24
 RASPI_PORT ?= 22
 RASPI_USER ?= root
 RASPI_PATH ?= /root/raspi-dmx-node
@@ -35,7 +33,7 @@ PI1_LDFLAGS ?= -static
 PI1_TARGET := build/pi1/$(TARGET)
 PI1_OBJ := $(patsubst src/%.cpp,build/pi1/%.o,$(SRC))
 
-.PHONY: all clean pi1 toolchain-pi1 compile-commands setup-wsl-route setup-wsl-dns deploy deploy-win deploy-forward run-remote run-remote-win run-forward restart-forward stop-remote stop-remote-win stop-forward
+.PHONY: all clean pi1 toolchain-pi1 compile-commands deploy deploy-win deploy-forward run-remote run-remote-win run-forward restart-forward stop-remote stop-remote-win stop-forward
 
 all: $(TARGET)
 
@@ -79,12 +77,6 @@ compile_commands.json: Makefile $(SRC) $(HEADERS)
 			"$(CURDIR)" "$$src" >> $@; \
 	done
 	printf '\n]\n' >> $@
-
-setup-wsl-route:
-	RASPI_NAME=$(RASPI_HOST) RASPI_NET=$(RASPI_NET) WSL_GATEWAY=$(WSL_GATEWAY) sh scripts/wsl/setup-raspi-route.sh $(RASPI_IP)
-
-setup-wsl-dns:
-	ICS_DNS=192.168.137.1 SEARCH_DOMAIN=mshome.net sh scripts/wsl/setup-raspi-dns.sh
 
 deploy: pi1
 	scp -P $(RASPI_PORT) $(PI1_TARGET) $(RASPI_USER)@$(RASPI_HOST):$(RASPI_PATH)
