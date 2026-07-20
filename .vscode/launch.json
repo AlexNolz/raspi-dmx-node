@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Deploy and run on raspi-dmx",
+      "type": "node-terminal",
+      "request": "launch",
+      "preLaunchTask": "deploy to raspi",
+      "command": "make stop-remote run-remote",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Deploy and run on raspi-dmx via WSL portproxy fallback",
+      "type": "node-terminal",
+      "request": "launch",
+      "preLaunchTask": "deploy to raspi via WSL portproxy",
+      "command": "make stop-forward run-forward",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Deploy and run on raspi-dmx via Windows SSH",
+      "type": "node-terminal",
+      "request": "launch",
+      "preLaunchTask": "deploy to raspi via Windows",
+      "command": "make stop-remote-win run-remote-win",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

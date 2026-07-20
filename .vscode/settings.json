@@ -1,0 +1,21 @@
+{
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/compile_commands.json",
+    "C_Cpp.default.compilerPath": "${workspaceFolder}/tools/musl-cross-make/output/bin/arm-linux-musleabihf-g++",
+    "C_Cpp.default.cppStandard": "c++17",
+    "C_Cpp.default.cStandard": "c17",
+    "C_Cpp.default.intelliSenseMode": "linux-gcc-arm",
+    "C_Cpp.errorSquiggles": "enabled",
+    "makefile.makePath": "make",
+    "makefile.configurations": [
+        {
+            "name": "pi1",
+            "makeArgs": [
+                "pi1"
+            ]
+        },
+        {
+            "name": "local",
+            "makeArgs": []
+        }
+    ]
+}

@@ -1,0 +1,5 @@
+*.o
+raspi-dmx-dummy
+raspi-dmx-node
+build/
+compile_commands.json

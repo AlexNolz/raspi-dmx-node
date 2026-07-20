@@ -1,0 +1,104 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "generate compile_commands",
+      "type": "shell",
+      "command": "make compile-commands",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "build local",
+      "type": "shell",
+      "command": "make",
+      "group": "build",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "build pi1",
+      "type": "shell",
+      "command": "make pi1",
+      "group": "build",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "build pi1 toolchain",
+      "type": "shell",
+      "command": "make toolchain-pi1",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "setup WSL route to raspi",
+      "type": "shell",
+      "command": "make setup-wsl-route",
+      "problemMatcher": []
+    },
+    {
+      "label": "setup WSL DNS for raspi",
+      "type": "shell",
+      "command": "make setup-wsl-dns",
+      "problemMatcher": []
+    },
+    {
+      "label": "deploy to raspi",
+      "type": "shell",
+      "command": "make deploy",
+      "dependsOn": "build pi1",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "deploy to raspi via Windows",
+      "type": "shell",
+      "command": "make deploy-win",
+      "dependsOn": "build pi1",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "deploy to raspi via WSL portproxy",
+      "type": "shell",
+      "command": "make deploy-forward",
+      "dependsOn": "build pi1",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "run on raspi",
+      "type": "shell",
+      "command": "make run-remote",
+      "dependsOn": "deploy to raspi",
+      "problemMatcher": []
+    },
+    {
+      "label": "run on raspi via Windows",
+      "type": "shell",
+      "command": "make run-remote-win",
+      "dependsOn": "deploy to raspi via Windows",
+      "problemMatcher": []
+    },
+    {
+      "label": "run on raspi via WSL portproxy",
+      "type": "shell",
+      "command": "make run-forward",
+      "dependsOn": "deploy to raspi via WSL portproxy",
+      "problemMatcher": []
+    },
+    {
+      "label": "stop on raspi",
+      "type": "shell",
+      "command": "make stop-remote",
+      "problemMatcher": []
+    },
+    {
+      "label": "stop on raspi via Windows",
+      "type": "shell",
+      "command": "make stop-remote-win",
+      "problemMatcher": []
+    },
+    {
+      "label": "stop on raspi via WSL portproxy",
+      "type": "shell",
+      "command": "make stop-forward",
+      "problemMatcher": []
+    }
+  ]
+}
